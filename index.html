@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Optimization Impact | Manufacturers & Wholesalers</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --border: #2d3a4f;
+      --text: #e8eef7;
+      --muted: #8b9cb3;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --orange: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      padding: 2.5rem 1.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #1a2332 0%, var(--bg) 100%);
+    }
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    header p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+    .controls {
+      max-width: 1100px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      align-items: flex-start;
+    }
+    .card-header h2 {
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(139,156,179,0.15);
+      color: var(--muted);
+    }
+    .tag.system { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .meta-item {
+      background: rgba(0,0,0,0.25);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+    }
+    .meta-item label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+    .meta-item span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 600px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+    .metric-box {
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .metric-box.before {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.25);
+    }
+    .metric-box.after {
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.25);
+    }
+    .metric-box h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .metric-box.before h3 { color: var(--red); }
+    .metric-box.after h3 { color: var(--green); }
+    .metric-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .metric-box li {
+      padding: 0.2rem 0;
+    }
+    .improvements {
+      margin-bottom: 1rem;
+    }
+    .improvements h3 {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+    .improvements ul {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+    .improvements li {
+      padding: 0.3rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+    .improvements li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    .partner {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .partner strong { color: var(--text); }
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">MANUFACTURERS & WHOLESALERS · $100M+ SEGMENT</div>
+    <h1>ERP Modernization Impact</h1>
+    <p>Real before-and-after results from manufacturers and wholesalers who modernized their ERP. Focus on inventory accuracy, error rates, on-time delivery, and cost.</p>
+  </header>
+
+  <div class="controls">
+    <button class="filter-btn active" data-filter="all">All Cases</button>
+    <button class="filter-btn" data-filter="manufacturing">Manufacturing</button>
+    <button class="filter-btn" data-filter="wholesale">Wholesale / Distribution</button>
+    <button class="filter-btn" data-filter="high-accuracy">99%+ Accuracy</button>
+  </div>
+
+  <main id="cards">
+    <!-- Card 1 -->
+    <article class="card" data-tags="manufacturing high-accuracy">
+      <div class="card-header">
+        <h2>King Machine</h2>
+        <div class="tags">
+          <span class="tag">Aerospace CNC</span>
+          <span class="tag system">Global Shop Solutions</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-item">
+          <label>Company Size</label>
+          <span>~26,000 sq ft facility</span>
+        </div>
+        <div class="meta-item">
+          <label>Scale / Revenue</label>
+          <span>Mid-market precision supplier (Boeing, GKN, Magellan)</span>
+        </div>
+        <div class="meta-item">
+          <label>Industry</label>
+          <span>Aerospace machining & assemblies</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box before">
+          <h3>Before</h3>
+          <ul>
+            <li>Monthly full physical inventory counts</li>
+            <li>Limited integration across functions</li>
+            <li>Manual inventory movements</li>
+            <li>Weaker real-time visibility</li>
+          </ul>
+        </div>
+        <div class="metric-box after">
+          <h3>After</h3>
+          <ul>
+            <li><strong>99.98%</strong> inventory accuracy</li>
+            <li>Physical counts reduced to <strong>once per year</strong> (&lt;0.02% adjustments)</li>
+            <li>Sustained <strong>97% on-time delivery</strong></li>
+            <li><strong>99% quality rate</strong> through 40% revenue growth</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>What Improved</h3>
+        <ul>
+          <li>Real-time shop-floor transactions and bin moves</li>
+          <li>Full material traceability from receipt to finished goods</li>
+          <li>Accurate job costing enabling targeted profitability work</li>
+          <li>Mobile pick tickets and document control</li>
+        </ul>
+      </div>
+      <div class="partner">
+        <strong>System:</strong> Global Shop Solutions ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Global Shop Solutions team
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card" data-tags="manufacturing high-accuracy">
+      <div class="card-header">
+        <h2>Silver Spring Foods</h2>
+        <div class="tags">
+          <span class="tag">Process / Batch</span>
+          <span class="tag system">Deacom</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-item">
+          <label>Company Size</label>
+          <span>Significant process manufacturer</span>
+        </div>
+        <div class="meta-item">
+          <label>Scale / Revenue</label>
+          <span>World’s largest horseradish producer; ~$4M inventory value</span>
+        </div>
+        <div class="meta-item">
+          <label>Industry</label>
+          <span>Food manufacturing (batch / process)</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box before">
+          <h3>Before</h3>
+          <ul>
+            <li>Inventory variance $200k–$300k on $4M inventory</li>
+            <li>Manual workarounds and inventory “leaks”</li>
+            <li>Limited real-time insight across production & inventory</li>
+          </ul>
+        </div>
+        <div class="metric-box after">
+          <h3>After</h3>
+          <ul>
+            <li><strong>99%</strong> inventory accuracy</li>
+            <li>Variance reduced to ~$1,000</li>
+            <li>Eliminated costly manual workarounds</li>
+            <li>Stronger lot traceability, QC & compliance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>What Improved</h3>
+        <ul>
+          <li>Centralized formulation, batch processing, lot tracking</li>
+          <li>MRP-driven inventory planning and real-time batch costing</li>
+          <li>Certificate of Analysis and regulatory support</li>
+          <li>Foundation for growth and acquisitions</li>
+        </ul>
+      </div>
+      <div class="partner">
+        <strong>System:</strong> Deacom ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> ECI Software Solutions (Deacom)
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card" data-tags="manufacturing high-accuracy">
+      <div class="card-header">
+        <h2>5-Plant Discrete Manufacturer (U.S.)</h2>
+        <div class="tags">
+          <span class="tag">Multi-plant Discrete</span>
+          <span class="tag system">Dynamics 365 F&O</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-item">
+          <label>Company Size</label>
+          <span>Enterprise – 5 manufacturing plants</span>
+        </div>
+        <div class="meta-item">
+          <label>Scale / Revenue</label>
+          <span>Multi-site U.S. discrete manufacturer (typical $100M+ profile)</span>
+        </div>
+        <div class="meta-item">
+          <label>Industry</label>
+          <span>Discrete manufacturing</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box before">
+          <h3>Before</h3>
+          <ul>
+            <li>Inventory accuracy <strong>82%</strong></li>
+            <li>Separate systems per plant</li>
+            <li>Spreadsheet-driven, stale production data</li>
+          </ul>
+        </div>
+        <div class="metric-box after">
+          <h3>After</h3>
+          <ul>
+            <li>Inventory accuracy <strong>99%</strong></li>
+            <li>Unified platform across all 5 plants</li>
+            <li>Automated MRP, WMS & production scheduling</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>What Improved</h3>
+        <ul>
+          <li>Single source of truth for inventory and production</li>
+          <li>Real-time visibility instead of end-of-shift spreadsheets</li>
+          <li>Consistent processes and data across sites</li>
+        </ul>
+      </div>
+      <div class="partner">
+        <strong>System:</strong> Microsoft Dynamics 365 Finance & Operations &nbsp;·&nbsp; <strong>Implemented by:</strong> Specialist Microsoft Dynamics partner
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="card" data-tags="manufacturing">
+      <div class="card-header">
+        <h2>Oliver Packaging & Equipment</h2>
+        <div class="tags">
+          <span class="tag">Packaging Equipment</span>
+          <span class="tag system">Infor CloudSuite Industrial</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-item">
+          <label>Company Size</label>
+          <span>Established multi-line manufacturer (since 1890)</span>
+        </div>
+        <div class="meta-item">
+          <label>Scale / Revenue</label>
+          <span>Mid-to-large packaging equipment manufacturer</span>
+        </div>
+        <div class="meta-item">
+          <label>Industry</label>
+          <span>Food packaging equipment & related</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box before">
+          <h3>Before</h3>
+          <ul>
+            <li>Limited real-time inventory visibility</li>
+            <li>Higher inventory levels and freight costs</li>
+            <li>Fragmented planning across shop floor</li>
+          </ul>
+        </div>
+        <div class="metric-box after">
+          <h3>After</h3>
+          <ul>
+            <li><strong>20%</strong> decrease in inventory</li>
+            <li><strong>$400K</strong> inventory savings in one business unit</li>
+            <li><strong>5%</strong> reduction in freight costs</li>
+            <li>Real-time visibility (raw, WIP, FG, spares)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>What Improved</h3>
+        <ul>
+          <li>Advanced planning & scheduling across the shop floor</li>
+          <li>Factory Track shop-floor data collection</li>
+          <li>Better total-inventory dollar analysis and control</li>
+        </ul>
+      </div>
+      <div class="partner">
+        <strong>System:</strong> Infor CloudSuite Industrial (SyteLine/CSI) + Factory Track &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Infor manufacturing specialist partner
+      </div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="card" data-tags="wholesale high-accuracy">
+      <div class="card-header">
+        <h2>Trish McEvoy</h2>
+        <div class="tags">
+          <span class="tag">CPG / Cosmetics</span>
+          <span class="tag system">Aptean Distribution ERP</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-item">
+          <label>Company Size</label>
+          <span>Premium cosmetics manufacturer & distributor</span>
+        </div>
+        <div class="meta-item">
+          <label>Scale / Revenue</label>
+          <span>National retailer distribution (significant wholesale volume)</span>
+        </div>
+        <div class="meta-item">
+          <label>Industry</label>
+          <span>Cosmetics / CPG wholesale & distribution</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box before">
+          <h3>Before</h3>
+          <ul>
+            <li>Regular physical inventories required</li>
+            <li>High retailer chargebacks from fulfillment errors</li>
+            <li>Weaker demand-to-inventory matching</li>
+          </ul>
+        </div>
+        <div class="metric-box after">
+          <h3>After</h3>
+          <ul>
+            <li><strong>99.9%</strong> inventory accuracy (physical inventories largely eliminated)</li>
+            <li><strong>98%</strong> reduction in retailer chargebacks</li>
+            <li>Improved on-time delivery reputation with retailers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>What Improved</h3>
+        <ul>
+          <li>Sophisticated distribution resource planning</li>
+          <li>Better matching of inventory availability to customer demand</li>
+          <li>Dramatic drop in costly shipping / fulfillment errors</li>
+        </ul>
+      </div>
+      <div class="partner">
+        <strong>System:</strong> Aptean Distribution ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Aptean
+      </div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="card" data-tags="manufacturing high-accuracy">
+      <div class="card-header">
+        <h2>Magnus Precision</h2>
+        <div class="tags">
+          <span class="tag">Precision Machining</span>
+          <span class="tag system">Global Shop Solutions</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-item">
+          <label>Company Size</label>
+          <span>55,000 sq ft facility</span>
+        </div>
+        <div class="meta-item">
+          <label>Scale / Revenue</label>
+          <span>East-coast leader in super-precision parts (aerospace, medical, industrial)</span>
+        </div>
+        <div class="meta-item">
+          <label>Industry</label>
+          <span>High-complexity precision machining</span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box before">
+          <h3>Before</h3>
+          <ul>
+            <li>Basic accounting + spreadsheet shop-floor control</li>
+            <li>Frequent manual data-entry errors</li>
+            <li>Poor real-time visibility</li>
+          </ul>
+        </div>
+        <div class="metric-box after">
+          <h3>After</h3>
+          <ul>
+            <li><strong>99.9%</strong> inventory accuracy</li>
+            <li><strong>65%</strong> less inventory labor</li>
+            <li><strong>30%</strong> improvement in on-time delivery</li>
+            <li>Books closed in a single day</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>What Improved</h3>
+        <ul>
+          <li>Unified planning, scheduling, inventory and financials</li>
+          <li>Real-time shop-floor data collection</li>
+          <li>Faster identification of scrap/rework issues</li>
+          <li>Physical counts reduced to once per year</li>
+        </ul>
+      </div>
+      <div class="partner">
+        <strong>System:</strong> Global Shop Solutions ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Global Shop Solutions
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    Data compiled from publicly available case studies. Figures are as reported by the companies or their implementation partners.<br>
+    Built to support DarkMode Devs conversations on cost, speed, and reliability of ERP modernization.
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else {
+            const tags = card.dataset.tags.split(' ');
+            if (tags.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
