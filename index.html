@@ -24,6 +24,8 @@
       line-height: 1.5;
       min-height: 100vh;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     header {
       padding: 2.5rem 1.5rem 1.5rem;
       text-align: center;
@@ -104,6 +106,8 @@
       font-size: 1.25rem;
       font-weight: 650;
     }
+    .card-header h2 a { color: inherit; }
+    .card-header h2 a:hover { color: var(--accent); }
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -118,6 +122,7 @@
       color: var(--muted);
     }
     .tag.system { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .tag.system a { color: inherit; }
     .meta {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -236,13 +241,13 @@
   </div>
 
   <main id="cards">
-    <!-- Card 1 -->
+    <!-- Card 1: King Machine -->
     <article class="card" data-tags="manufacturing high-accuracy">
       <div class="card-header">
-        <h2>King Machine</h2>
+        <h2><a href="https://www.kingmachllc.com/" target="_blank" rel="noopener">King Machine</a></h2>
         <div class="tags">
           <span class="tag">Aerospace CNC</span>
-          <span class="tag system">Global Shop Solutions</span>
+          <span class="tag system"><a href="https://www.globalshopsolutions.com/" target="_blank" rel="noopener">Global Shop Solutions</a></span>
         </div>
       </div>
       <div class="meta">
@@ -289,17 +294,18 @@
         </ul>
       </div>
       <div class="partner">
-        <strong>System:</strong> Global Shop Solutions ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Global Shop Solutions team
+        <strong>System:</strong> <a href="https://www.globalshopsolutions.com/" target="_blank" rel="noopener">Global Shop Solutions ERP</a> &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Global Shop Solutions team<br>
+        <strong>Client site:</strong> <a href="https://www.kingmachllc.com/" target="_blank" rel="noopener">kingmachllc.com</a>
       </div>
     </article>
 
-    <!-- Card 2 -->
+    <!-- Card 2: Silver Spring Foods -->
     <article class="card" data-tags="manufacturing high-accuracy">
       <div class="card-header">
-        <h2>Silver Spring Foods</h2>
+        <h2><a href="https://www.silverspringfoods.com/" target="_blank" rel="noopener">Silver Spring Foods</a></h2>
         <div class="tags">
           <span class="tag">Process / Batch</span>
-          <span class="tag system">Deacom</span>
+          <span class="tag system"><a href="https://www.ecisolutions.com/products/deacom/" target="_blank" rel="noopener">Deacom (ECI)</a></span>
         </div>
       </div>
       <div class="meta">
@@ -309,7 +315,7 @@
         </div>
         <div class="meta-item">
           <label>Scale / Revenue</label>
-          <span>World’s largest horseradish producer; ~$4M inventory value</span>
+          <span>World’s largest horseradish producer; inventory now $14M+</span>
         </div>
         <div class="meta-item">
           <label>Industry</label>
@@ -320,7 +326,7 @@
         <div class="metric-box before">
           <h3>Before</h3>
           <ul>
-            <li>Inventory variance $200k–$300k on $4M inventory</li>
+            <li>Inventory variance $200k–$300k on ~$4M inventory</li>
             <li>Manual workarounds and inventory “leaks”</li>
             <li>Limited real-time insight across production & inventory</li>
           </ul>
@@ -328,8 +334,8 @@
         <div class="metric-box after">
           <h3>After</h3>
           <ul>
-            <li><strong>99%</strong> inventory accuracy</li>
-            <li>Variance reduced to ~$1,000</li>
+            <li><strong>99%</strong> inventory accuracy / variance reduction</li>
+            <li>Variance reduced to ~$1,700 on $14M+ inventory</li>
             <li>Eliminated costly manual workarounds</li>
             <li>Stronger lot traceability, QC & compliance</li>
           </ul>
@@ -345,17 +351,18 @@
         </ul>
       </div>
       <div class="partner">
-        <strong>System:</strong> Deacom ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> ECI Software Solutions (Deacom)
+        <strong>System:</strong> <a href="https://www.ecisolutions.com/products/deacom/" target="_blank" rel="noopener">Deacom ERP</a> (ECI Software Solutions) &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> ECI / Deacom team<br>
+        <strong>Client site:</strong> <a href="https://www.silverspringfoods.com/" target="_blank" rel="noopener">silverspringfoods.com</a>
       </div>
     </article>
 
-    <!-- Card 3 -->
+    <!-- Card 3: 5-Plant Discrete -->
     <article class="card" data-tags="manufacturing high-accuracy">
       <div class="card-header">
         <h2>5-Plant Discrete Manufacturer (U.S.)</h2>
         <div class="tags">
           <span class="tag">Multi-plant Discrete</span>
-          <span class="tag system">Dynamics 365 F&O</span>
+          <span class="tag system"><a href="https://www.microsoft.com/en-us/dynamics-365/products/finance" target="_blank" rel="noopener">Dynamics 365 F&O</a></span>
         </div>
       </div>
       <div class="meta">
@@ -399,27 +406,28 @@
         </ul>
       </div>
       <div class="partner">
-        <strong>System:</strong> Microsoft Dynamics 365 Finance & Operations &nbsp;·&nbsp; <strong>Implemented by:</strong> Specialist Microsoft Dynamics partner
+        <strong>System:</strong> <a href="https://www.microsoft.com/en-us/dynamics-365/products/finance" target="_blank" rel="noopener">Microsoft Dynamics 365 Finance & Operations</a> &nbsp;·&nbsp; <strong>Implemented by:</strong> Specialist Microsoft Dynamics partner<br>
+        <em>Client name not publicly disclosed in the source case study</em>
       </div>
     </article>
 
-    <!-- Card 4 -->
+    <!-- Card 4: Oliver Packaging -->
     <article class="card" data-tags="manufacturing">
       <div class="card-header">
-        <h2>Oliver Packaging & Equipment</h2>
+        <h2><a href="https://www.oliverquality.com/" target="_blank" rel="noopener">Oliver Packaging & Equipment</a></h2>
         <div class="tags">
           <span class="tag">Packaging Equipment</span>
-          <span class="tag system">Infor CloudSuite Industrial</span>
+          <span class="tag system"><a href="https://www.infor.com/products/cloudsuite-industrial" target="_blank" rel="noopener">Infor CloudSuite Industrial</a></span>
         </div>
       </div>
       <div class="meta">
         <div class="meta-item">
           <label>Company Size</label>
-          <span>Established multi-line manufacturer (since 1890)</span>
+          <span>~85 employees; established since 1890</span>
         </div>
         <div class="meta-item">
           <label>Scale / Revenue</label>
-          <span>Mid-to-large packaging equipment manufacturer</span>
+          <span>Mid-to-large packaging equipment manufacturer (~$70M reported in one source)</span>
         </div>
         <div class="meta-item">
           <label>Industry</label>
@@ -454,17 +462,18 @@
         </ul>
       </div>
       <div class="partner">
-        <strong>System:</strong> Infor CloudSuite Industrial (SyteLine/CSI) + Factory Track &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Infor manufacturing specialist partner
+        <strong>System:</strong> <a href="https://www.infor.com/products/cloudsuite-industrial" target="_blank" rel="noopener">Infor CloudSuite Industrial (SyteLine/CSI)</a> + Factory Track &nbsp;·&nbsp; <strong>Implemented by:</strong> Decision Resources Inc. (Infor Gold partner)<br>
+        <strong>Client site:</strong> <a href="https://www.oliverquality.com/" target="_blank" rel="noopener">oliverquality.com</a>
       </div>
     </article>
 
-    <!-- Card 5 -->
+    <!-- Card 5: Trish McEvoy -->
     <article class="card" data-tags="wholesale high-accuracy">
       <div class="card-header">
-        <h2>Trish McEvoy</h2>
+        <h2><a href="https://www.trishmcevoy.com/" target="_blank" rel="noopener">Trish McEvoy</a></h2>
         <div class="tags">
           <span class="tag">CPG / Cosmetics</span>
-          <span class="tag system">Aptean Distribution ERP</span>
+          <span class="tag system"><a href="https://www.aptean.com/en-US/solutions/erp/products/aptean-distribution-erp" target="_blank" rel="noopener">Aptean Distribution ERP</a></span>
         </div>
       </div>
       <div class="meta">
@@ -474,7 +483,7 @@
         </div>
         <div class="meta-item">
           <label>Scale / Revenue</label>
-          <span>National retailer distribution (significant wholesale volume)</span>
+          <span>National retailer distribution (Saks, Nordstrom, etc.)</span>
         </div>
         <div class="meta-item">
           <label>Industry</label>
@@ -508,23 +517,24 @@
         </ul>
       </div>
       <div class="partner">
-        <strong>System:</strong> Aptean Distribution ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Aptean
+        <strong>System:</strong> <a href="https://www.aptean.com/en-US/solutions/erp/products/aptean-distribution-erp" target="_blank" rel="noopener">Aptean Distribution ERP</a> &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Aptean<br>
+        <strong>Client site:</strong> <a href="https://www.trishmcevoy.com/" target="_blank" rel="noopener">trishmcevoy.com</a>
       </div>
     </article>
 
-    <!-- Card 6 -->
+    <!-- Card 6: Magnus Precision -->
     <article class="card" data-tags="manufacturing high-accuracy">
       <div class="card-header">
-        <h2>Magnus Precision</h2>
+        <h2><a href="https://magnusprecision.com/" target="_blank" rel="noopener">Magnus Precision</a></h2>
         <div class="tags">
           <span class="tag">Precision Machining</span>
-          <span class="tag system">Global Shop Solutions</span>
+          <span class="tag system"><a href="https://www.globalshopsolutions.com/" target="_blank" rel="noopener">Global Shop Solutions</a></span>
         </div>
       </div>
       <div class="meta">
         <div class="meta-item">
           <label>Company Size</label>
-          <span>55,000 sq ft facility</span>
+          <span>55,000 sq ft facility; employee-owned</span>
         </div>
         <div class="meta-item">
           <label>Scale / Revenue</label>
@@ -564,7 +574,8 @@
         </ul>
       </div>
       <div class="partner">
-        <strong>System:</strong> Global Shop Solutions ERP &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Global Shop Solutions
+        <strong>System:</strong> <a href="https://www.globalshopsolutions.com/" target="_blank" rel="noopener">Global Shop Solutions ERP</a> &nbsp;·&nbsp; <strong>Implemented / Supported by:</strong> Global Shop Solutions<br>
+        <strong>Client site:</strong> <a href="https://magnusprecision.com/" target="_blank" rel="noopener">magnusprecision.com</a>
       </div>
     </article>
   </main>
